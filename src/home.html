@@ -11,33 +11,41 @@
 
 
 <body>
-    <div id="tela1">
 
-        <div id="header">
-            <p>Seja bem vindo, <span class="username"></span>!</p>
+    <div id="site-container" data-open="tela1">
+        <div id="tela1">
+
+            <div id="header">
+                <p>Seja bem vindo, <span class="username"></span>!</p>
+            </div>
+
+            <div id="opcoes-container">
+                <div id="menu">
+                    <button id="btmPlanos" class="button-menu">Acessar Planos</button>
+                    <button id="logout" class="button-menu">Log Out</button>
+                </div>
+                <div id="planosExistentes">
+                    placeholder
+                </div>
+            </div>
+        </div>
+
+        <div id="tela2">
+            <button id="criarPlano">Criar Plano</button>
+        </div>
+
+        <div id="plano-making">
+            <div id="formPlano">=
+                <input type="date" name="data-inicio" placeholder="data de início">
+                <input type="date" name="data-final" placeholder="data final">
+                <input type="number" name="quantidade de horas" placeholder="quantidade de horas">
+                <button>Cadastrar-se</button>
+            </div>
         </div>
 
     </div>
-    <div id="opcoes-container">
-        <div id="menu">
-            <button id="btmPlanos">Acessar Planos</button>
-            <button id="logout">Log Out</button>
-        </div>
-        <div id="planosExistentes">
-            placeholder
-        </div>
-    </div>
-
-
-    </div>
-
-
-
-
-
-
-
     <script>
+        const site = document.getElementById("site-container")
 
         const logoutBotao = document.querySelector("#logout")
         logoutBotao.addEventListener('click', async () => {
@@ -48,6 +56,21 @@
                 return
             }
         })
+
+        const btmPlanos = document.getElementById("btmPlanos")
+
+        btmPlanos.addEventListener('click', () => {
+        site.dataset.open = "tela2"
+        })
+
+        const criarPlano = document.getElementById("criarPlano")
+
+        criarPlano.addEventListener('click', () => {
+        site.dataset.open = "plano-making"
+        })
+
+
+
 
         async function init() {
             const response = await fetch("/login/user")

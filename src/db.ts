@@ -19,12 +19,11 @@ const plano = db.query(`
     CREATE TABLE IF NOT EXISTS plano (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         quanthoras INTEGER NOT NULL,
-        dias INTEGER NOT NULL
-    );
+        data_inicio INTEGER NOT NULL,
+        data_final INTEGER NOT NULL
+        );
 `)
-
 plano.run();
-
 
 const tarefa = db.query(`
     CREATE TABLE IF NOT EXISTS tarefa (

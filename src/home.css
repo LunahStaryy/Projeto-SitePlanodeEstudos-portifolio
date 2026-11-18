@@ -4,8 +4,38 @@ body {
 
 #tela1 {
     margin-bottom: 5%;
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
 }
 
+#plano-making {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+}
+
+#site-container[data-open="tela1"] > #tela1 ,
+#site-container[data-open="tela2"] > #tela2 ,
+#site-container[data-open="plano-making"] > #plano-making{
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+}
+
+#tela2 {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+}
+
+#criarPlano {
+    position: absolute;
+    height: 10vh;
+    width: 10vw;
+    bottom: 2vh;
+    right: 2vw;
+}
 
 #header {
     display: grid;
@@ -23,6 +53,8 @@ body {
     width: 40vw;
     background-color: rgb(184, 235, 255);
     border: 2px solid black;
+    display: grid;
+    place-items: center;
 
 }
 
@@ -33,9 +65,16 @@ body {
 
 }
 
+
 #planosExistentes {
     height: 50vh;
     width: 40vw;
     background-color: rgb(184, 235, 255);
     border: 2px solid black;
+}
+
+.button-menu {
+    font-size: 20px;
+    color: burlywood;
+    background-color: aliceblue;
 }
