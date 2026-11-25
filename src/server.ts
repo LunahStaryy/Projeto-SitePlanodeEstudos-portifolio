@@ -105,7 +105,7 @@ const srv = Bun.serve({
                 const query = db.query(`SELECT * FROM plano`)
                 const data = query.all()
                 if (!data) {
-                    return Response.json({ msg: "usuário não cadastrado" }, { status: 404 })
+                    return Response.json({ msg: "nenhum plano encontrado" }, { status: 404 })
 
                 }
                 return Response.json(data)
@@ -114,12 +114,13 @@ const srv = Bun.serve({
             POST: async (req) => {
                 const body = await req.body?.json()
                 const query = db.query(`
-                    INSERT INTO plano(quanthoras, dias)
-                    VALUES(:quanthoras, :dias)
+                    INSERT INTO plano(datainicio, datafinal, quanthoras)
+                    VALUES(:data_inicio, :data_final, :quanthoras)
                 `)
                 const dbResp = query.run({
                     ':quanthoras': body.quanthoras,
-                    ':dias': body.dias
+                    ':data_inicio': body.datainicio,
+                    ':data_final' : body.data_final
                 })
                 return Response.json({
                     "message": "deu boa!",
@@ -138,10 +139,11 @@ const srv = Bun.serve({
 
             PUT: async (req) => {
                 const body = await req.body?.json()
-                const query = db.query(`UPDATE plano SET quanthoras = :quanthoras, dias = :dias WHERE id = :id`)
+                const query = db.query(`UPDATE plano SET quanthoras = :quanthoras, data_inicio = :data_inicio, data_final = :data_final WHERE id = :id`)
                 const dbResp = query.run({
-                    ':quanthoras': body.cargahoraria,
-                    ':dias': body.descricao,
+                    ':quanthoras': body.quanthoras,
+                    ':data_inicio': body.data_inicio,
+                    ':data_final': body.data_final,
                     ':id': req.params.id
                 })
                 return Response.json(dbResp)

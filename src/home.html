@@ -35,19 +35,60 @@
         </div>
 
         <div id="plano-making">
-            <div id="formPlano">=
-                <input type="date" name="data-inicio" placeholder="data de início">
-                <input type="date" name="data-final" placeholder="data final">
-                <input type="number" name="quantidade de horas" placeholder="quantidade de horas">
+            <div id="formPlano">
+                <input type="date" name="data_inicio" placeholder="data de início">
+                <p>Data de inicio</p>
+                <input type="date" name="data_final" placeholder="data final">
+                <p>Data final</p>
+                <input type="number" name="quanthoras" placeholder="quantidade de horas">
+                <p>Quantidade de horas por dia</p>
                 <button>Cadastrar-se</button>
             </div>
         </div>
 
     </div>
-    <script>
-        const site = document.getElementById("site-container")
 
+
+
+
+    <script>
+
+        //variaveis
+        const site = document.getElementById("site-container")
         const logoutBotao = document.querySelector("#logout")
+        const btmPlanos = document.getElementById("btmPlanos")
+        const criarPlano = document.getElementById("criarPlano")
+        const formPlano = document.getElementById("formPlano")
+
+
+
+
+
+        /*
+
+        async function mostrarPlanos() {
+            const response = await fetch("/plano"){
+                method: "POST"
+            }
+
+            if (!response.ok) {
+                create p<'Nenhum plano foi criado ainda'>
+                return
+            }
+            for each plano=>{(
+            show plano
+            )}
+
+        }
+
+
+
+
+
+        */
+
+
+
         logoutBotao.addEventListener('click', async () => {
             const response = await fetch("/logout")
             if (response.status == 204) {
@@ -57,17 +98,45 @@
             }
         })
 
-        const btmPlanos = document.getElementById("btmPlanos")
 
         btmPlanos.addEventListener('click', () => {
         site.dataset.open = "tela2"
         })
 
-        const criarPlano = document.getElementById("criarPlano")
 
         criarPlano.addEventListener('click', () => {
         site.dataset.open = "plano-making"
         })
+
+
+
+        formPlano.addEventListener("submit", async (ev) => {
+            ev.preventDefault()
+
+            if (!formPlano.username.value.trim() || !formPlano.password.value.trim() || !formCadastro.email.value.trim())
+                alert("Campo vazio!")
+
+            const response = await fetch("plano", {
+                method: "POST",
+                body: JSON.stringify({
+                    "quanthoras": formPlano.quanthoras.value,
+                    "data_inicio": formPlano.data_inicio.value,
+                    "data_final": formPlano.data_final.value
+                })
+            })
+            if (response.ok) {
+                formPlano.reset()
+                return alert("Plano criado!! :3")
+            }
+            alert("Algo deu errado.")
+        })
+
+
+
+
+
+
+
 
 
 
