@@ -25,25 +25,29 @@
                     <button id="logout" class="button-menu">Log Out</button>
                 </div>
                 <div id="planosExistentes">
-                    placeholder
+                    <ul></ul>
+
                 </div>
             </div>
         </div>
 
         <div id="tela2">
+            <div id="planosTodos">
+                <ul></ul>
+            </div>
             <button id="criarPlano">Criar Plano</button>
         </div>
 
         <div id="plano-making">
-            <div id="formPlano">
+            <form id="formPlano">
                 <input type="date" name="data_inicio" placeholder="data de início">
                 <p>Data de inicio</p>
                 <input type="date" name="data_final" placeholder="data final">
                 <p>Data final</p>
                 <input type="number" name="quanthoras" placeholder="quantidade de horas">
                 <p>Quantidade de horas por dia</p>
-                <button>Cadastrar-se</button>
-            </div>
+                <button id="planoButton">Criar Plano</button>
+            </form>
         </div>
 
     </div>
@@ -59,34 +63,43 @@
         const btmPlanos = document.getElementById("btmPlanos")
         const criarPlano = document.getElementById("criarPlano")
         const formPlano = document.getElementById("formPlano")
+        const planoButton = document.getElementById("planoButton")
+        const planosExistentes = document.getElementById("planosExistentes")
+        const planosTodos = document.getElementById("planosTodos")
 
-
-
-
-
-        /*
-
-        async function mostrarPlanos() {
-            const response = await fetch("/plano"){
-                method: "POST"
-            }
+        async function mostrarInicial() {
+            const response = await fetch("/planosDestaque")
 
             if (!response.ok) {
-                create p<'Nenhum plano foi criado ainda'>
+                alert("Deu erro")
                 return
             }
-            for each plano=>{(
-            show plano
-            )}
+            const data = await response.json()
+
+            data.forEach(plano => {
+                planosExistentes.innerHTML += `<div class="plano-existente--plano">${plano.id} - ${plano.quanthoras} - ${plano.data_inicio} - ${plano.data_final}</div>`
+            })
 
         }
 
+        mostrarInicial()
 
+        async function mostrarPlano() {
+            const response = await fetch("/plano")
 
+            if (!response.ok) {
+                alert("Deu erro")
+                return
+            }
+            const data = await response.json()
 
+            data.forEach(plano => {
+                planosTodos.innerHTML += `<div class="plano-existente--plano">${plano.id} - ${plano.quanthoras} - ${plano.data_inicio} - ${plano.data_final}</div>`
+            })
 
-        */
+        }
 
+        mostrarPlano()
 
 
         logoutBotao.addEventListener('click', async () => {
@@ -100,12 +113,12 @@
 
 
         btmPlanos.addEventListener('click', () => {
-        site.dataset.open = "tela2"
+            site.dataset.open = "tela2"
         })
 
 
         criarPlano.addEventListener('click', () => {
-        site.dataset.open = "plano-making"
+            site.dataset.open = "plano-making"
         })
 
 
@@ -113,10 +126,31 @@
         formPlano.addEventListener("submit", async (ev) => {
             ev.preventDefault()
 
-            if (!formPlano.username.value.trim() || !formPlano.password.value.trim() || !formCadastro.email.value.trim())
-                alert("Campo vazio!")
+            const now = new Date()
+            const future = new Date()
+            future.setFullYear(future.getFullYear() + 5)
 
-            const response = await fetch("plano", {
+            if (!formPlano.quanthoras.value.trim() || !formPlano.data_final.value.trim() || !formPlano.data_inicio.value.trim()){
+                alert("Campo vazio!")
+                return
+            }
+
+            if (new Date(formPlano.data_inicio.value) < now ) {
+                alert("Esse ano já passou!")
+                return
+            }    
+
+            if (new Date(formPlano.data_final.value) > future ) {
+                alert("Esse ano está muito longe! Vamos maneirar.")
+                return
+            }  
+
+            if (formPlano.quanthoras.value > 24) {
+                alert("Confio em você, mas não exagera nas horas!")
+                return
+            }
+
+            const response = await fetch("/plano", {
                 method: "POST",
                 body: JSON.stringify({
                     "quanthoras": formPlano.quanthoras.value,
@@ -125,8 +159,8 @@
                 })
             })
             if (response.ok) {
-                formPlano.reset()
                 return alert("Plano criado!! :3")
+                formPlano.reset()
             }
             alert("Algo deu errado.")
         })
@@ -152,6 +186,8 @@
             document.querySelectorAll(".username").forEach(element => {
                 element.textContent = data.username
             });
+
+
         }
         init()
     </script>

@@ -100,6 +100,19 @@ const srv = Bun.serve({
             },
         },
 
+        "/planosDestaque": {
+            GET: () => {
+                const query = db.query(`SELECT * FROM plano LIMIT 3`)
+                const data = query.all()
+                if (!data) {
+                    return Response.json({ msg: "nenhum plano encontrado" }, { status: 404 })
+                }
+                return Response.json(data)
+            },
+        },
+
+
+
         "/plano": {
             GET: () => {
                 const query = db.query(`SELECT * FROM plano`)
@@ -114,12 +127,12 @@ const srv = Bun.serve({
             POST: async (req) => {
                 const body = await req.body?.json()
                 const query = db.query(`
-                    INSERT INTO plano(datainicio, datafinal, quanthoras)
+                    INSERT INTO plano(data_inicio, data_final, quanthoras)
                     VALUES(:data_inicio, :data_final, :quanthoras)
                 `)
                 const dbResp = query.run({
                     ':quanthoras': body.quanthoras,
-                    ':data_inicio': body.datainicio,
+                    ':data_inicio': body.data_inicio,
                     ':data_final' : body.data_final
                 })
                 return Response.json({

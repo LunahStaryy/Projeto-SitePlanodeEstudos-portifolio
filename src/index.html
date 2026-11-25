@@ -59,7 +59,8 @@
 
             if (!formCadastro.username.value.trim() || !formCadastro.password.value.trim() || !formCadastro.email.value.trim())
                 alert("Campo vazio!")
-
+                return
+                
             const response = await fetch("user", {
                 method: "POST",
                 body: JSON.stringify({

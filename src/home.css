@@ -23,6 +23,14 @@ body {
     height: auto;
 }
 
+
+.plano-existente--plano {
+    width: 90%;
+    height: 20%;
+    border: 2px solid black;
+    background-color: aliceblue;
+}
+
 #tela2 {
     opacity: 0;
     visibility: hidden;
