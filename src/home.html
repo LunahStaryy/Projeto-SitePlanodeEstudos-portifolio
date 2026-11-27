@@ -10,7 +10,7 @@
 </head>
 
 
-<body>
+<body data-open="light">
 
     <div id="site-container" data-open="tela1">
         <div id="tela1">
@@ -19,9 +19,11 @@
                 <p>Seja bem vindo, <span class="username"></span>!</p>
             </div>
 
+            <p id="t1">O que deseja fazer?</p>
             <div id="opcoes-container">
                 <div id="menu">
                     <button id="btmPlanos" class="button-menu">Acessar Planos</button>
+                    <button id="config" class="button-menu">Configurações</button>
                     <button id="logout" class="button-menu">Log Out</button>
                 </div>
                 <div id="planosExistentes">
@@ -31,11 +33,20 @@
             </div>
         </div>
 
+        <div id="configurations">
+            <div id="espaco-1">
+                <button id="lightdark">Trocar Tema</button>
+                <button class='voltar' id="voltar1">Retornar a tela principal</button>
+
+            </div>
+        </div>
+
         <div id="tela2">
             <div id="planosTodos">
                 <ul></ul>
             </div>
             <button id="criarPlano">Criar Plano</button>
+            <div id="voltar2" class="voltar">Retornar a tela principal</div>
         </div>
 
         <div id="plano-making">
@@ -54,7 +65,6 @@
 
 
 
-
     <script>
 
         //variaveis
@@ -66,6 +76,10 @@
         const planoButton = document.getElementById("planoButton")
         const planosExistentes = document.getElementById("planosExistentes")
         const planosTodos = document.getElementById("planosTodos")
+        const configButton = document.getElementById("config")
+        const lightdark = document.getElementById("lightdark")
+        const voltar1 = document.getElementById("voltar1")
+        const voltar2 = document.getElementById("voltar2")
 
         async function mostrarInicial() {
             const response = await fetch("/planosDestaque")
@@ -77,12 +91,23 @@
             const data = await response.json()
 
             data.forEach(plano => {
-                planosExistentes.innerHTML += `<div class="plano-existente--plano">${plano.id} - ${plano.quanthoras} - ${plano.data_inicio} - ${plano.data_final}</div>`
+                planosExistentes.innerHTML += criarElPlano(plano)
             })
 
         }
 
         mostrarInicial()
+
+        function criarElPlano(plano) {
+            return `
+                <div class="plano-existente--plano" data-id='${plano.id}'>
+                    <div class="id"> ID do Plano: ${plano.id} </div>
+                    <div class="id"> Quantidade de horas: ${plano.quanthoras} </div> 
+                    <div class="id"> Data de início: ${plano.data_inicio} </div>
+                    <div class="id"> Data Final: ${plano.data_final} </div>
+                </div>
+            `
+        }
 
         async function mostrarPlano() {
             const response = await fetch("/plano")
@@ -94,9 +119,15 @@
             const data = await response.json()
 
             data.forEach(plano => {
-                planosTodos.innerHTML += `<div class="plano-existente--plano">${plano.id} - ${plano.quanthoras} - ${plano.data_inicio} - ${plano.data_final}</div>`
+                planosTodos.innerHTML += criarElPlano(plano)
             })
 
+            planosTodos.addEventListener('click', (ev) => {
+
+                const t = ev.target.closest("[data-id]")
+                if (!t) return
+                alert(t.dataset.id)
+            })
         }
 
         mostrarPlano()
@@ -111,16 +142,33 @@
             }
         })
 
+        configButton.addEventListener('click', () => {
+            site.dataset.open = "config"
+        })
 
         btmPlanos.addEventListener('click', () => {
             site.dataset.open = "tela2"
         })
 
+        voltar1.addEventListener('click', () => {
+            site.dataset.open = "tela1"
+        })
+
+        voltar2.addEventListener('click', () => {
+            site.dataset.open = "tela1"
+        })
 
         criarPlano.addEventListener('click', () => {
             site.dataset.open = "plano-making"
         })
 
+        lightdark.addEventListener('click', () => {
+            document.body.dataset.open = "dark"
+        })
+
+        lightdark.addEventListener('dblclick', () => {
+            document.body.dataset.open = "light"
+        })
 
 
         formPlano.addEventListener("submit", async (ev) => {
@@ -130,20 +178,20 @@
             const future = new Date()
             future.setFullYear(future.getFullYear() + 5)
 
-            if (!formPlano.quanthoras.value.trim() || !formPlano.data_final.value.trim() || !formPlano.data_inicio.value.trim()){
+            if (!formPlano.quanthoras.value.trim() || !formPlano.data_final.value.trim() || !formPlano.data_inicio.value.trim()) {
                 alert("Campo vazio!")
                 return
             }
 
-            if (new Date(formPlano.data_inicio.value) < now ) {
+            if (new Date(formPlano.data_inicio.value) < now) {
                 alert("Esse ano já passou!")
                 return
-            }    
+            }
 
-            if (new Date(formPlano.data_final.value) > future ) {
+            if (new Date(formPlano.data_final.value) > future) {
                 alert("Esse ano está muito longe! Vamos maneirar.")
                 return
-            }  
+            }
 
             if (formPlano.quanthoras.value > 24) {
                 alert("Confio em você, mas não exagera nas horas!")

@@ -1,21 +1,91 @@
-body {
+body[data-open="light"] {
     background-color: rgb(138, 185, 255);
+}
+
+body[data-open="dark"] {
+    background-color: rgb(9, 45, 99);
+}
+
+.voltar {
+    width: 20vw;
+    height: 10vh;
+    border: 2px solid rgb(0, 0, 211);
+    font-style: italic;
+    font-size: x-large;
+}
+
+body[data-open="dark"] .voltar {
+    color: rgb(187, 187, 255);
+    background-color: rgb(9, 45, 99);
+}
+
+body[data-open="light"] .voltar {
+    color: rgb(9, 45, 99);
+    background-color: rgb(187, 187, 255);
+}
+
+#lightdark {
+    width: 20vw;
+    height: 10vh;
+    border: 2px solid rgb(0, 0, 211);
+    font-style: italic;
+    font-size: xx-large;
+}
+
+body[data-open="light"] .plano-existente--plano {
+    color: rgb(9, 45, 99);
+    background-color: rgb(187, 187, 255);
+}
+
+body[data-open="dark"] .plano-existente--plano {
+    color: rgb(187, 187, 255);
+    background-color: rgb(9, 45, 99);
+}
+
+body[data-open="light"] #lightdark {
+    color: rgb(9, 45, 99);
+    background-color: rgb(187, 187, 255);
+}
+
+body[data-open="dark"] #lightdark {
+    color: rgb(187, 187, 255);
+    background-color: rgb(9, 45, 99);
 }
 
 #tela1 {
     margin-bottom: 5%;
+    position: absolute;
+    top: 0;
     opacity: 0;
     visibility: hidden;
     height: 0;
+}
+
+#configurations {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    height: 0;
+}
+
+#espaco-1{
+    width: 95vw;
+    height: 90vh;
+    border: 2px solid rgb(0, 0, 211);
+    background-color: aliceblue;
 }
 
 #plano-making {
     opacity: 0;
     visibility: hidden;
+    position: absolute;
+    top: 0;
     height: 0;
 }
 
 #site-container[data-open="tela1"] > #tela1 ,
+#site-container[data-open="config"] > #configurations ,
 #site-container[data-open="tela2"] > #tela2 ,
 #site-container[data-open="plano-making"] > #plano-making{
     opacity: 1;
@@ -23,12 +93,28 @@ body {
     height: auto;
 }
 
-
 .plano-existente--plano {
     width: 90%;
     height: 20%;
-    border: 2px solid black;
-    background-color: aliceblue;
+    border: 2px solid rgb(0, 0, 211);
+    font-size: clamp(1px, 2vmin, 16px);
+}
+
+
+body[data-open='light'] #t1 {
+    width: 90%;
+    height: 20%;
+    font-style: italic;
+    color: rgb(0, 0, 211);
+    font-size: clamp(1px, 5vmin, 60px);
+}
+
+body[data-open='dark'] #t1 {
+    width: 90%;
+    height: 20%;
+    font-style: italic;
+    color: rgb(187, 187, 255);
+    font-size: clamp(1px, 5vmin, 60px);
 }
 
 #tela2 {
@@ -45,6 +131,31 @@ body {
     right: 2vw;
 }
 
+body[data-open='light'] #criarPlano {
+    background-color: rgb(187, 187, 255);
+    color: rgb(0, 0, 211);
+    font-style: italic;
+    font-size: xx-large;
+    border: 2px solid rgb(0, 0, 211);
+}
+
+body[data-open='dark'] #criarPlano {
+    background-color:  rgb(0, 0, 211);
+    color: rgb(187, 187, 255);
+    font-style: italic;
+    font-size: xx-large;
+    border: 2px solid rgb(187, 187, 255);
+}
+
+
+#voltar2 {
+    position: absolute;
+    height: 10vh;
+    width: 10vw;
+    bottom: 2vh;
+    left: 2vw;
+}
+
 #header {
     display: grid;
     place-content: center;
@@ -52,15 +163,16 @@ body {
     height: 10vh;
     width: 95vw;
     background-color: rgb(184, 235, 255);
-    border: 2px solid black;
+    border: 2px solid rgb(0, 0, 211);
     font-size: clamp(1px, 5vmin, 60px);
+    color: rgb(0, 0, 211)
 }
 
 #menu {
     height: 50vh;
     width: 40vw;
     background-color: rgb(184, 235, 255);
-    border: 2px solid black;
+    border: 2px solid rgb(0, 0, 211);
     display: grid;
     place-items: center;
 
@@ -78,7 +190,7 @@ body {
     height: 50vh;
     width: 40vw;
     background-color: rgb(184, 235, 255);
-    border: 2px solid black;
+    border: 2px solid rgb(0, 0, 211);
 }
 
 .button-menu {
