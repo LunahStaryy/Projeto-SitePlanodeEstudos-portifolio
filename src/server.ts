@@ -143,7 +143,7 @@ const srv = Bun.serve({
         },
 
         "/plano/:id": {
-            GET: (req) => {
+            GET: async (req) => {
                 const id = req.params.id
                 const query = db.query(`SELECT * FROM plano WHERE id=:id`)
                 const data = query.get({ ':id': id })

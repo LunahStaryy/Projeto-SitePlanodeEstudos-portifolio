@@ -49,16 +49,46 @@
             <div id="voltar2" class="voltar">Retornar a tela principal</div>
         </div>
 
+        <div id="tela3">
+
+            <div id="planoEspecifico">
+
+            </div>
+
+            <button id="deletar">Deletar plano</button>
+            <button class="voltar" id="voltar4">Retornar a todos os planos</button>
+        </div>
+
+
         <div id="plano-making">
-            <form id="formPlano">
-                <input type="date" name="data_inicio" placeholder="data de início">
-                <p>Data de inicio</p>
-                <input type="date" name="data_final" placeholder="data final">
-                <p>Data final</p>
-                <input type="number" name="quanthoras" placeholder="quantidade de horas">
-                <p>Quantidade de horas por dia</p>
-                <button id="planoButton">Criar Plano</button>
-            </form>
+            <div id="bloco1">
+                <form id="formPlano">
+                    <div id="b2">
+                        <p id="text1">Preencha as informações para a criação do plano :)</p>
+                        <div class="espaco-form">
+                            <p>Data de inicio</p>
+                            <input type="date" name="data_inicio" placeholder="data de início">
+                        </div>
+
+                        <div class="espaco-form">
+                            <p>Data final</p>
+                            <input type="date" name="data_final" placeholder="data final">
+                        </div>
+
+                        <div class="espaco-form">
+                            <p>Quantidade de horas por dia</p>
+                            <input type="number" name="quanthoras" placeholder="quantidade de horas">
+                        </div>
+
+                        <button id="planoButton" class="voltar">Criar Plano</button>
+                    </div>
+
+
+
+
+                </form>
+            </div>
+            <button class="voltar" id="voltar3">Retornar a tela anterior</button>
         </div>
 
     </div>
@@ -80,6 +110,13 @@
         const lightdark = document.getElementById("lightdark")
         const voltar1 = document.getElementById("voltar1")
         const voltar2 = document.getElementById("voltar2")
+        const voltar3 = document.getElementById("voltar3")
+        const voltar4 = document.getElementById("voltar4")
+        const tela3 = document.getElementById("tela3")
+        const planoEspecifico = document.getElementById("planoEspecifico")
+        const deletar = document.getElementById("deletar")
+
+        let planoSelecionado = null
 
         async function mostrarInicial() {
             const response = await fetch("/planosDestaque")
@@ -91,23 +128,59 @@
             const data = await response.json()
 
             data.forEach(plano => {
-                planosExistentes.innerHTML += criarElPlano(plano)
+                planosExistentes.innerHTML += criarElPlano1(plano)
             })
 
         }
 
         mostrarInicial()
 
-        function criarElPlano(plano) {
+        function criarElPlano1(plano) {
             return `
                 <div class="plano-existente--plano" data-id='${plano.id}'>
-                    <div class="id"> ID do Plano: ${plano.id} </div>
-                    <div class="id"> Quantidade de horas: ${plano.quanthoras} </div> 
-                    <div class="id"> Data de início: ${plano.data_inicio} </div>
-                    <div class="id"> Data Final: ${plano.data_final} </div>
+                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} </div> 
+                    <div class="datainicio"> Data de início: ${plano.data_inicio} </div>
+                    <div class="datafinal"> Data Final: ${plano.data_final} </div>
                 </div>
             `
         }
+
+        function criarElPlano2(plano) {
+            return `
+                <div class="plano-existente--plano2" data-id='${plano.id}'>
+                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} </div> 
+                    <div class="datainicio"> Data de início: ${plano.data_inicio} </div>
+                    <div class="datafinal"> Data Final: ${plano.data_final} </div>
+                </div>
+            `
+        }
+
+
+
+            deletar.addEventListener('click', async () => {
+
+                const id = planoSelecionado
+                if (!id) return
+
+                const response = await fetch(`/plano/${id}`, {
+                    method: "DELETE",
+                })
+
+                if (!response.ok) {
+                    alert("Não foi possível deletar o plano")
+                    return
+                }
+                
+                planoSelecionado = null
+                await mostrarPlano()
+                await mostrarInicial()
+                site.dataset.open = "tela2"
+
+            })
+
+
+
+
 
         async function mostrarPlano() {
             const response = await fetch("/plano")
@@ -118,19 +191,43 @@
             }
             const data = await response.json()
 
+            planosTodos.innerHTML = ""
             data.forEach(plano => {
-                planosTodos.innerHTML += criarElPlano(plano)
+                planosTodos.innerHTML += criarElPlano2(plano)
             })
 
-            planosTodos.addEventListener('click', (ev) => {
-
-                const t = ev.target.closest("[data-id]")
-                if (!t) return
-                alert(t.dataset.id)
-            })
         }
 
+
         mostrarPlano()
+
+
+
+            planosTodos.addEventListener('click', async (ev) => {
+
+                const idAchar = ev.target.closest("[data-id]")
+                if (!idAchar) return
+                planoSelecionado = idAchar.dataset.id
+
+                const response = await fetch(`/plano/${idAchar.dataset.id}`, {
+                    method: "GET",
+                })
+
+                // alert(idAchar.dataset.id)
+
+                if (!response.ok) {
+                    alert("Não foi possível encontrar o plano")
+                    return
+                }
+                const data = await response.json()
+                planoEspecifico.innerHTML = ""
+                planoEspecifico.innerHTML = criarElPlano2(data)
+                site.dataset.open = "tela3"
+
+            })
+
+
+
 
 
         logoutBotao.addEventListener('click', async () => {
@@ -141,6 +238,8 @@
                 return
             }
         })
+
+
 
         configButton.addEventListener('click', () => {
             site.dataset.open = "config"
@@ -156,6 +255,14 @@
 
         voltar2.addEventListener('click', () => {
             site.dataset.open = "tela1"
+        })
+
+        voltar3.addEventListener('click', () => {
+            site.dataset.open = "tela2"
+        })
+
+        voltar4.addEventListener('click', () => {
+            site.dataset.open = "tela2"
         })
 
         criarPlano.addEventListener('click', () => {
