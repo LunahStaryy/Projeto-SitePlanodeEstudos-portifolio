@@ -91,7 +91,11 @@ body[data-open="dark"] #lightdark {
     width: 95vw;
     height: 90vh;
     border: 2px solid rgb(0, 0, 211);
-    background-color: aliceblue;
+    background-color: rgb(89, 172, 245);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 50px;
 }
 
 #plano-making {
@@ -174,6 +178,7 @@ body[data-open="dark"] .espaco-form {
     font-size: clamp(1px, 2vmin, 16px);
     display: flex;
     align-items: center;
+    gap: 50px;
 }
 
 .plano-existente--plano2 {
@@ -276,11 +281,20 @@ body[data-open='dark'] #criarPlano {
 }
 
 
+#planosTodos {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
 #planosExistentes {
     height: 50vh;
     width: 40vw;
     background-color: rgb(184, 235, 255);
     border: 2px solid rgb(0, 0, 211);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
 }
 
 .button-menu {

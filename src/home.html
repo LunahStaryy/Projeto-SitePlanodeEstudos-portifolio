@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -37,7 +37,9 @@
             <div id="espaco-1">
                 <button id="lightdark">Trocar Tema</button>
                 <button class='voltar' id="voltar1">Retornar a tela principal</button>
+            </div>
 
+            <div id="usuarioInfo">
             </div>
         </div>
 
@@ -126,7 +128,7 @@
                 return
             }
             const data = await response.json()
-
+            planosExistentes.innerHTML = ""
             data.forEach(plano => {
                 planosExistentes.innerHTML += criarElPlano1(plano)
             })
@@ -138,9 +140,9 @@
         function criarElPlano1(plano) {
             return `
                 <div class="plano-existente--plano" data-id='${plano.id}'>
-                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} </div> 
-                    <div class="datainicio"> Data de início: ${plano.data_inicio} </div>
-                    <div class="datafinal"> Data Final: ${plano.data_final} </div>
+                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} | </div> 
+                    <div class="datainicio"> Data de início: ${plano.data_inicio} | </div>
+                    <div class="datafinal"> Data Final: ${plano.data_final} | </div>
                 </div>
             `
         }
@@ -148,35 +150,35 @@
         function criarElPlano2(plano) {
             return `
                 <div class="plano-existente--plano2" data-id='${plano.id}'>
-                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} </div> 
-                    <div class="datainicio"> Data de início: ${plano.data_inicio} </div>
-                    <div class="datafinal"> Data Final: ${plano.data_final} </div>
+                    <div class="quanthoras"> Quantidade de horas: ${plano.quanthoras} | </div> 
+                    <div class="datainicio"> Data de início: ${plano.data_inicio} | </div>
+                    <div class="datafinal"> Data Final: ${plano.data_final} | </div>
                 </div>
             `
         }
 
 
 
-            deletar.addEventListener('click', async () => {
+        deletar.addEventListener('click', async () => {
 
-                const id = planoSelecionado
-                if (!id) return
+            const id = planoSelecionado
+            if (!id) return
 
-                const response = await fetch(`/plano/${id}`, {
-                    method: "DELETE",
-                })
-
-                if (!response.ok) {
-                    alert("Não foi possível deletar o plano")
-                    return
-                }
-                
-                planoSelecionado = null
-                await mostrarPlano()
-                await mostrarInicial()
-                site.dataset.open = "tela2"
-
+            const response = await fetch(`/plano/${id}`, {
+                method: "DELETE",
             })
+
+            if (!response.ok) {
+                alert("Não foi possível deletar o plano")
+                return
+            }
+
+            planoSelecionado = null
+            await mostrarPlano()
+            await mostrarInicial()
+            site.dataset.open = "tela2"
+
+        })
 
 
 
@@ -203,28 +205,28 @@
 
 
 
-            planosTodos.addEventListener('click', async (ev) => {
+        planosTodos.addEventListener('click', async (ev) => {
 
-                const idAchar = ev.target.closest("[data-id]")
-                if (!idAchar) return
-                planoSelecionado = idAchar.dataset.id
+            const idAchar = ev.target.closest("[data-id]")
+            if (!idAchar) return
+            planoSelecionado = idAchar.dataset.id
 
-                const response = await fetch(`/plano/${idAchar.dataset.id}`, {
-                    method: "GET",
-                })
-
-                // alert(idAchar.dataset.id)
-
-                if (!response.ok) {
-                    alert("Não foi possível encontrar o plano")
-                    return
-                }
-                const data = await response.json()
-                planoEspecifico.innerHTML = ""
-                planoEspecifico.innerHTML = criarElPlano2(data)
-                site.dataset.open = "tela3"
-
+            const response = await fetch(`/plano/${idAchar.dataset.id}`, {
+                method: "GET",
             })
+
+            // alert(idAchar.dataset.id)
+
+            if (!response.ok) {
+                alert("Não foi possível encontrar o plano")
+                return
+            }
+            const data = await response.json()
+            planoEspecifico.innerHTML = ""
+            planoEspecifico.innerHTML = criarElPlano2(data)
+            site.dataset.open = "tela3"
+
+        })
 
 
 
@@ -290,17 +292,22 @@
                 return
             }
 
-            if (new Date(formPlano.data_inicio.value) < now) {
+            if (new Date(formPlano.data_inicio.value) < now || new Date(formPlano.data_final.value) < now) {
                 alert("Esse ano já passou!")
                 return
             }
 
-            if (new Date(formPlano.data_final.value) > future) {
+            if (new Date(formPlano.data_final.value) > future || new Date(formPlano.data_inicio.value) > future) {
                 alert("Esse ano está muito longe! Vamos maneirar.")
                 return
             }
 
-            if (formPlano.quanthoras.value > 24) {
+            if (new Date(formPlano.data_final.value) < new Date(formPlano.data_inicio.value)) {
+                alert("A data final não pode ser anterior à data inicial!")
+                return
+            }
+
+            if (formPlano.quanthoras.value > 24 || formPlano.quanthoras.value <= 0) {
                 alert("Confio em você, mas não exagera nas horas!")
                 return
             }
@@ -314,21 +321,11 @@
                 })
             })
             if (response.ok) {
-                return alert("Plano criado!! :3")
                 formPlano.reset()
+                return alert("Plano criado!! :3")
             }
             alert("Algo deu errado.")
         })
-
-
-
-
-
-
-
-
-
-
 
         async function init() {
             const response = await fetch("/login/user")
@@ -353,5 +350,3 @@
 
 
 </html>
-
-<!-- fazer depois de terminar o index!!-->
